@@ -1,0 +1,396 @@
+
+/* Colour Variables */
+
+:root {
+    --bg: #0b0d12;
+    --card: #141823;
+    --line: #262c3b;
+    --text: #e8eaf0;
+    --mute: #9aa3b5;
+    --accent: #6ea8ff;
+
+    color-scheme: dark;
+}
+
+
+/* Reset */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* Global Styles */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
+    background: var(--bg);
+    color: var(--text);
+}
+
+
+/* Headings */
+
+h1,
+h2,
+h3,
+.logo {
+    font-family: "Manrope", system-ui, sans-serif;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+}
+
+h1 {
+    font-size: clamp(2.6rem, 7vw, 5rem);
+    max-width: 14ch;
+    font-weight: 800;
+}
+
+h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+
+/* Main Container */
+
+.wrap {
+    width: min(1080px, 100% - 3rem);
+    margin-inline: auto;
+}
+
+
+/* Header */
+
+header {
+    position: sticky;
+    top: 0;
+    background: #0b0d12f2;
+    border-bottom: 1px solid var(--line);
+    z-index: 10;
+}
+
+
+/* Navigation */
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+a {
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+
+/* Logo */
+
+.logo {
+    margin-right: auto;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.06em;
+}
+
+.logo span,
+.hi {
+    color: var(--accent);
+}
+
+
+/* Sections */
+
+section {
+    padding: 5rem 0;
+    scroll-margin-top: 3rem;
+}
+
+
+/* Hero */
+
+.hero {
+    padding: 8rem 0;
+    background: radial-gradient(
+        circle at 80% 20%,
+        #1b2d52,
+        transparent 55%
+    );
+}
+
+.hero p {
+    margin-top: 1.2rem;
+    font-size: 1.1rem;
+}
+
+
+/* Paragraphs */
+
+p {
+    color: var(--mute);
+    max-width: 60ch;
+    margin-top: 0.8rem;
+}
+
+
+/* Buttons */
+
+.btn {
+    display: inline-block;
+    margin-top: 2rem;
+    background: var(--accent);
+    color: #08101f;
+
+    font-family: "Inter", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    padding: 0.85rem 1.7rem;
+    border: 0;
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.btn:hover {
+    background: #8bbaff;
+    transform: translateY(-2px);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* Projects Grid */
+
+.grid {
+    display: grid;
+    gap: 1.5rem;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(420px, 100%), 1fr)
+    );
+}
+
+
+/* Project Cards */
+
+article {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+
+    padding: 1.5rem;
+
+    transition:
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+article:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+}
+
+
+/* Project Number Areas */
+
+.top {
+    height: 150px;
+
+    border-radius: 6px;
+
+    background: linear-gradient(
+        135deg,
+        #1b2d52,
+        #101420
+    );
+
+    display: grid;
+    place-items: center;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+
+    color: var(--accent);
+
+    margin-bottom: 1.2rem;
+}
+
+
+/* Project Links */
+
+article a {
+    display: inline-block;
+
+    margin-top: 1rem;
+
+    color: var(--accent);
+    font-weight: 600;
+
+    transition: color 0.2s ease;
+}
+
+article a:hover {
+    color: #a4c9ff;
+}
+
+article a:not([href]) {
+    display: none;
+}
+
+
+/* Contact Form */
+
+form {
+    display: grid;
+    gap: 1rem;
+
+    max-width: 560px;
+    margin-top: 1.5rem;
+}
+
+
+/* Form Labels */
+
+label {
+    display: grid;
+    gap: 0.3rem;
+
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+
+/* Form Inputs */
+
+input,
+textarea {
+    font-family: "Inter", sans-serif;
+    font-size: 1rem;
+
+    width: 100%;
+    padding: 0.8rem;
+
+    background: var(--card);
+
+    border: 1px solid #586079;
+    border-radius: 6px;
+
+    color: var(--text);
+
+    outline: none;
+
+    transition: border-color 0.2s ease;
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--accent);
+}
+
+textarea {
+    resize: vertical;
+}
+
+
+/* Hidden Spam Prevention Field */
+
+.honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+
+/* Contact Form Button */
+
+form .btn {
+    margin: 0;
+    justify-self: start;
+}
+
+
+/* Form Status */
+
+#status {
+    font-size: 0.9rem;
+}
+
+
+/* Footer */
+
+footer {
+    border-top: 1px solid var(--line);
+
+    padding: 1.5rem 0;
+
+    color: var(--mute);
+    font-size: 0.9rem;
+}
+
+
+/* Mobile Layout */
+
+@media (max-width: 600px) {
+
+    nav {
+        gap: 1rem;
+    }
+
+    .logo {
+        width: 100%;
+        margin-right: 0;
+    }
+
+    section {
+        padding: 3.5rem 0;
+    }
+
+    .hero {
+        padding: 6rem 0;
+    }
+
+    h2 {
+        font-size: 1.7rem;
+    }
+
+    .top {
+        height: 120px;
+    }
+
+}
